@@ -11,7 +11,6 @@ import (
 	"github.com/dikshaWagh/meridian/internal/balancer"
 	"github.com/dikshaWagh/meridian/internal/cluster"
 	"github.com/dikshaWagh/meridian/internal/config"
-	"github.com/dikshaWagh/meridian/internal/ml"
 )
 
 func main() {
@@ -43,16 +42,6 @@ func main() {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
 		}
-	case "ml-worker":
-		fs := flag.NewFlagSet("ml-worker", flag.ExitOnError)
-		kind := fs.String("kind", "ocr", "worker kind (ocr)")
-		config := fs.String("config", "", "path to the worker JSON config")
-		listen := fs.String("listen", "127.0.0.1:8091", "loopback listen address")
-		fs.Parse(os.Args[2:])
-		if err := ml.RunWorker(*kind, *config, *listen); err != nil {
-			fmt.Fprintln(os.Stderr, "ml-worker error:", err)
-			os.Exit(1)
-		}
 	default:
 		usage()
 	}
@@ -63,7 +52,6 @@ func usage() {
 	os.Exit(2)
 }
 
-// runCluster checks this machine, logs the resolved settings and runs the role.
 func runCluster(cfg *config.ServeConfig) error {
 	if err := cfg.Prepare(); err != nil {
 		return err
@@ -77,8 +65,6 @@ func runCluster(cfg *config.ServeConfig) error {
 	return cluster.RunLeader(cfg)
 }
 
-// printVersion reports which executable is actually running and how it was
-// built. Use it to rule out a stale binary before debugging anything else.
 func printVersion() {
 	exe, _ := os.Executable()
 	fmt.Printf("executable: %s\n", exe)

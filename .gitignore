@@ -1,5 +1,5 @@
 meridian
-/model
+/models
 logs/
 data/
 web/node_modules/
@@ -9,3 +9,4 @@ web/dist/
 # built binaries and runtime logs are machine-specific
 bin/
 internal/balancer/logs/
+
